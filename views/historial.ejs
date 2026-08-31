@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - Parqueo Gethzemani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <%- include('partials/sidebar', { paginaActiva: 'historial' }) %>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <h2>Historial de Sesiones</h2>
+        </div>
+
+        <div class="panel" style="margin-bottom: 20px;">
+            <div class="panel-header">
+                <span>Filtrar por fecha</span>
+            </div>
+            <form id="formFiltro" class="filtro-fecha">
+                <div>
+                    <label for="filtroDesde">Desde</label>
+                    <input type="date" id="filtroDesde">
+                </div>
+                <div>
+                    <label for="filtroHasta">Hasta</label>
+                    <input type="date" id="filtroHasta">
+                </div>
+                <button type="submit" class="btn-ingreso">
+                    <i class="fas fa-filter"></i> Filtrar
+                </button>
+                <button type="button" id="btnLimpiarFiltro" class="btn-salida">
+                    Ver todo
+                </button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <span>Sesiones</span>
+            </div>
+            <table id="tablaHistorial" class="tabla-activos">
+                <thead>
+                    <tr>
+                        <th>PLACA</th>
+                        <th>TICKET</th>
+                        <th>ENTRADA</th>
+                        <th>SALIDA</th>
+                        <th>ESTADO</th>
+                        <th>DURACIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Se llena dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="/js/layout.js"></script>
+    <script src="/js/historial.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

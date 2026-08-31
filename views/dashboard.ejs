@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parqueo Gethzemani - Panel Administrativo</title>
+    <!-- Fuentes e Iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <%- include('partials/sidebar', { paginaActiva: 'dashboard' }) %>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <div class="top-bar">
+            <h2>¡Bienvenido, Parqueo Gethzemani!</h2>
+            <p style="color: black; margin-bottom: 20px;">Tu seguridad es nuestro compromiso...</p>
+        </div>
+
+        <!-- Tarjetas de resumen -->
+        <div class="cards-container">
+            <div class="card green">
+                <div class="card-header">
+                    <span>INGRESOS HOY</span>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="card-value" id="ingresosHoyNumero">Q0.00</div>
+                <div class="card-footer">
+                    <span>↑ 0% vs ayer</span>
+                </div>
+            </div>
+            <div class="card green">
+                <div class="card-header">
+                    <span>TICKETS ACTIVOS</span>
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="card-value" id="ticketsActivosNumero">0</div>
+                <div class="card-footer">
+                    <span>↑ 0% vs ayer</span>
+                </div>
+            </div>
+            <div class="card green">
+                <div class="card-header">
+                    <span>CLIENTES HOY</span>
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-value" id="clientesHoyNumero">0</div>
+                <div class="card-footer">
+                    <span>↑ 0% vs ayer</span>
+                </div>
+            </div>
+            <div class="card green">
+                <div class="card-header">
+                    <span>TASA DE OCUPACIÓN</span>
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="card-value" id="ocupacionNumero">0%</div>
+                <div class="card-footer">
+                    <span>↑ 0% vs ayer</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fila inferior: Actividad y Tabla -->
+        <div class="dashboard-row">
+            <!-- Actividad Reciente -->
+            <div class="panel actividad-panel">
+                <div class="panel-header">
+                    <span>Actividad Reciente</span>
+                    <a href="#">Ver todo</a>
+                </div>
+                <div id="actividadRecienteLista" class="actividad-lista">
+                    <!-- Aquí se cargarán los items dinámicamente -->
+                    <div style="text-align:center; color:#888; padding:20px;">
+                        No hay actividad reciente
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehículos Activos -->
+            <div class="panel activos-panel">
+                <div class="panel-header">
+                    <span>Vehículos Activos</span>
+                    <a href="#">Ver todos</a>
+                </div>
+                <table id="tablaActivos" class="tabla-activos">
+                    <thead>
+                        <tr>
+                            <th>PLACA</th>
+                            <th>HORA ENTRADA</th>
+                            <th>TIEMPO</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Aquí se cargarán las filas dinámicamente -->
+                    </tbody>
+                </table>
+                <div class="botones-accion">
+                    <button class="btn-ingreso" onclick="abrirFormularioIngreso()">
+                        <i class="fas fa-arrow-right"></i> Registrar Ingreso
+                    </button>
+                    <button class="btn-salida" onclick="abrirFormularioSalida()">
+                        <i class="fas fa-arrow-left"></i> Registrar Salida
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tickets por Estado -->
+        <div class="panel estados-panel" style="margin-top: 20px;">
+            <div class="panel-header">
+                <span>Tickets por Estado</span>
+            </div>
+            <div class="estados-container">
+                <div class="estado-box">
+                    <span>Activos</span>
+                    <span id="estadoActivosNumero">0</span>
+                    <span>0%</span>
+                </div>
+                <div class="estado-box">
+                    <span>Pagados hoy</span>
+                    <span id="estadoPagadosNumero">0</span>
+                    <span>0%</span>
+                </div>
+                <div class="estado-box">
+                    <span>Pendientes</span>
+                    <span id="estadoPendientesNumero">0</span>
+                    <span>0%</span>
+                </div>
+                <div class="estado-box">
+                    <span>Cancelados</span>
+                    <span id="estadoCanceladosNumero">0</span>
+                    <span>0%</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALES -->
+    <div id="modalIngreso" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalIngreso')">&times;</span>
+            <h3>Registrar Ingreso</h3>
+            <form id="formIngreso">
+                <label for="placaIngreso">Número de Placa:</label>
+                <input type="text" id="placaIngreso" required>
+                <label for="ticketIngreso">Número de Ticket:</label>
+                <input type="text" id="ticketIngreso" required>
+                <button type="submit">Registrar Entrada</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalSalida" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalSalida')">&times;</span>
+            <h3>Registrar Salida</h3>
+            <form id="formSalida">
+                <label for="busquedaSalida">Buscar por Placa o Ticket:</label>
+                <input type="text" id="busquedaSalida" required>
+                <button type="submit">Buscar</button>
+            </form>
+            <div id="resultadoSalida" style="display: none; margin-top: 15px;">
+                <p><strong>Placa:</strong> <span id="resPlaca"></span></p>
+                <p><strong>Entrada:</strong> <span id="resEntrada"></span></p>
+                <p><strong>Tiempo:</strong> <span id="resTiempo"></span></p>
+                <p><strong>Total a pagar:</strong> <span id="resTotal"></span></p>
+                <button onclick="confirmarPago()" style="background: #28a745; color: white; padding: 10px; border: none; cursor: pointer;">
+                    Confirmar Pago y Salida
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/js/layout.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
