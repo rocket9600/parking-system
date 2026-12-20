@@ -1,21 +1,17 @@
-// server/routes/session.js
-
 const express = require('express');
 const router = express.Router();
 
-// Importar todas las funciones del modelo
 const {
     createSession,
     getActiveSessions,
     getAllSessions,
+    getResumenHoy,
     getSessionById,
     exitSession,
+    cancelSession,
     paySession
 } = require('../models/session.js');
 
-// --- RUTAS ---
-
-// POST /api/sessions - Crear nueva sesión (entrada)
 router.post('/', async (req, res) => {
     try {
         const { ticket_number, plate } = req.body;
@@ -30,7 +26,6 @@ router.post('/', async (req, res) => {
     }
 });
 
-// GET /api/sessions - Historial completo (opcional: ?desde=YYYY-MM-DD&hasta=YYYY-MM-DD)
 router.get('/', async (req, res) => {
     try {
         const { desde, hasta } = req.query;
@@ -42,7 +37,6 @@ router.get('/', async (req, res) => {
     }
 });
 
-// GET /api/sessions/active - Obtener todas las sesiones activas
 router.get('/active', async (req, res) => {
     try {
         const sessions = await getActiveSessions();
@@ -53,7 +47,16 @@ router.get('/active', async (req, res) => {
     }
 });
 
-// GET /api/sessions/:id - Obtener una sesión por ID
+router.get('/resumen-hoy', async (req, res) => {
+    try {
+        const resumen = await getResumenHoy();
+        res.json(resumen);
+    } catch (err) {
+        console.error('Error al obtener el resumen del día:', err.message);
+        res.status(500).json({ error: 'Error interno al obtener el resumen del día' });
+    }
+});
+
 router.get('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
@@ -68,7 +71,6 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// PUT /api/sessions/:id/exit - Registrar salida
 router.put('/:id/exit', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
@@ -76,20 +78,42 @@ router.put('/:id/exit', async (req, res) => {
         if (result.changes === 0) {
             return res.status(404).json({ error: 'Sesión no encontrada o ya salió' });
         }
-        res.json({ message: 'Salida registrada correctamente', id });
+        res.json({ message: 'Salida registrada correctamente', id, monto_cobrado: result.monto_cobrado });
     } catch (err) {
         console.error('Error al registrar salida:', err.message);
         res.status(500).json({ error: 'Error interno al registrar salida' });
     }
 });
 
-// PUT /api/sessions/:id/pay - Marcar como pagada
+router.put('/:id/cancel', async (req, res) => {
+    try {
+        const id = parseInt(req.params.id);
+        const result = await cancelSession(id);
+        if (!result.ok) {
+            if (result.motivo === 'no_encontrada') {
+                return res.status(404).json({ error: 'Sesión no encontrada' });
+            }
+            if (result.motivo === 'no_activa') {
+                return res.status(409).json({ error: 'Esta sesión ya no está activa, no se puede cancelar' });
+            }
+            if (result.motivo === 'fuera_de_limite') {
+                return res.status(403).json({ error: `Ya pasaron más de ${result.limite} minutos desde la entrada, no se puede cancelar` });
+            }
+            return res.status(400).json({ error: 'No se pudo cancelar la entrada' });
+        }
+        res.json({ message: 'Entrada cancelada correctamente', id });
+    } catch (err) {
+        console.error('Error al cancelar entrada:', err.message);
+        res.status(500).json({ error: 'Error interno al cancelar la entrada' });
+    }
+});
+
 router.put('/:id/pay', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
         const result = await paySession(id);
         if (result.changes === 0) {
-            return res.status(404).json({ error: 'Sesión no encontrada o ya pagada' });
+            return res.status(404).json({ error: 'Sesión no encontrada, cancelada o ya pagada' });
         }
         res.json({ message: 'Sesión marcada como pagada', id });
     } catch (err) {
@@ -99,10 +123,6 @@ router.put('/:id/pay', async (req, res) => {
 });
 
 module.exports = router;
-
-
-
-
 
 
 

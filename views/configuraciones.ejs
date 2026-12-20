@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Parqueo Gethzemani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <%- include('partials/sidebar', { paginaActiva: 'configuracion' }) %>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <h2>Configuración</h2>
+        </div>
+
+        <div id="mensajeConfig" class="mensaje-tarifas" style="display: none;"></div>
+
+        <div class="panel tarifa-card" style="max-width: 400px;">
+            <div class="panel-header">
+                <span><i class="fas fa-warehouse"></i> Capacidad del parqueo</span>
+            </div>
+            <form id="form-capacidad">
+                <label for="capacidad-total">Capacidad total (espacios)</label>
+                <input type="number" id="capacidad-total" step="1" min="1" required>
+                <p class="tarifa-ejemplo">Se usa para calcular el % de "Tasa de Ocupación" en el Dashboard.</p>
+                <button type="submit" class="btn-ingreso">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </form>
+        </div>
+
+        <div class="panel tarifa-card" style="max-width: 400px; margin-top: 20px;">
+            <div class="panel-header">
+                <span><i class="fas fa-ban"></i> Cancelación de entradas</span>
+            </div>
+            <form id="form-cancelacion">
+                <label for="minutos-limite-cancelacion">Minutos límite para cancelar sin cobro</label>
+                <input type="number" id="minutos-limite-cancelacion" step="1" min="1" required>
+                <p class="tarifa-ejemplo">Tiempo máximo tras la entrada para cancelar un vehículo sin cobrarle.</p>
+                <button type="submit" class="btn-ingreso">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/layout.js"></script>
+    <script src="/js/configuracion.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

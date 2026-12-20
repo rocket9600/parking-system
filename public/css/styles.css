@@ -5,43 +5,39 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* Variable global: una sola fuente de verdad para el ancho del sidebar */
 :root {
     --sidebar-width: 250px;
 }
 
-body {
-    background-color: #f0f2f5;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
 }
 
-/* ============================================================
-SIDEBAR (menú lateral)
-   ============================================================ */
+body {
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+}
+
+/* ============ SIDEBAR ============ */
 .sidebar {
-    width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
     background-color: #622b73;
     border: 2px solid black;
     color: white;
     padding: 20px;
     display: flex;
     flex-direction: column;
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    height: 100%;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
     z-index: 1000;
     transition: transform 0.3s ease;
-    transform: translateX(0);
-}
-
-/* Cuando el menú está oculto (móvil) */
-.sidebar.hidden {
-    transform: translateX(-100%);
 }
 
 .sidebar-header {
@@ -77,32 +73,25 @@ SIDEBAR (menú lateral)
     text-align: center;
 }
 
-/* Botón hamburguesa (solo visible en móviles) */
 .menu-toggle {
-
     display: none;
     position: fixed;
-    top: 5px;
+    top: 10px;
     left: 15px;
     z-index: 1100;
     background: rgb(66, 52, 172);
     color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5rem;
     border: 1px solid black;
+    padding: 8px 14px;
+    border-radius: 5rem;
     cursor: pointer;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
 }
 
-/* Overlay para cerrar el menú al hacer clic fuera */
 .sidebar-overlay {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(0,0,0,0.5);
     z-index: 999;
 }
@@ -111,23 +100,14 @@ SIDEBAR (menú lateral)
     display: block;
 }
 
-/* ============================================================
-MAIN CONTENT
-   ============================================================ */
+/* ============ MAIN CONTENT ============ */
 .main-content {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     padding: 20px;
-    overflow-y: auto;
     background-color: #8eb7f4;
-    margin-left: var(--sidebar-width);
-    transition: margin-left 0.3s ease, width 0.3s ease;
-    width: calc(100% - var(--sidebar-width));
-}
-
-/* Cuando el menú está oculto (móvil), el contenido ocupa todo el ancho */
-.sidebar.hidden ~ .main-content {
-    margin-left: 0;
-    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .top-bar {
@@ -138,12 +118,10 @@ MAIN CONTENT
     color: #0d0d0d;
 }
 
-/* ============================================================
-CARDS (TARJETAS DE RESUMEN)
-   ============================================================ */
+/* ============ CARDS ============ */
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
     margin-bottom: 20px;
 }
@@ -155,6 +133,7 @@ CARDS (TARJETAS DE RESUMEN)
     color: white;
     box-shadow: 5px 5px 5px black;
     transition: transform 0.2s;
+    min-width: 0;
 }
 
 .card:hover {
@@ -185,12 +164,10 @@ CARDS (TARJETAS DE RESUMEN)
     opacity: 0.8;
 }
 
-/* ============================================================
-DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
-   ============================================================ */
+/* ============ DASHBOARD ROW ============ */
 .dashboard-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
     margin-bottom: 20px;
 }
@@ -201,6 +178,7 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     padding: 20px;
     box-shadow: 5px 5px 5px;
     border: 1px solid black;
+    min-width: 0;
 }
 
 .panel-header {
@@ -218,7 +196,6 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     font-size: 0.9rem;
 }
 
-/* Actividad Reciente */
 .actividad-item {
     display: flex;
     justify-content: space-between;
@@ -237,12 +214,16 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     font-size: 0.9rem;
 }
 
-/* Vehículos Activos - Tabla */
+/* ============ TABLA ============ */
+.tabla-scroll-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 .tabla-activos {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid black;
-
 }
 
 .tabla-activos th {
@@ -250,17 +231,19 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     color: #252323;
     font-weight: 600;
     font-size: 1rem;
-    padding-bottom: 10px;
+    padding: 8px 6px;
     border: 1px solid black;
+    white-space: nowrap;
 }
 
 .tabla-activos td {
-    padding: 8px 0;
+    padding: 8px 6px;
     font-size: 0.9rem;
     border-bottom: 1px solid #f0f0f0;
+    white-space: nowrap;
 }
 
-/* Botones de Acción */
+/* ============ BOTONES DE ACCIÓN ============ */
 .botones-accion {
     display: flex;
     gap: 10px;
@@ -271,7 +254,6 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
 .btn-ingreso {
     background-color: #00b4b4;
     color: rgb(78, 68, 68);
-    border: none;
     padding: 10px 20px;
     border-radius: 5px;
     border: 1px solid black;
@@ -283,8 +265,7 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     font-weight: bold;
     font-size: 1rem;
     transition: background 0.5s;
-    flex: 1;
-    min-width: 120px;
+    flex: 1 1 140px;
     justify-content: center;
 }
 
@@ -295,10 +276,9 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
 .btn-salida {
     background-color: #e47b7b;
     color: rgb(57, 50, 50);
-    border: none;
     padding: 10px 20px;
     border-radius: 5px;
-    border:1px solid black;
+    border: 1px solid black;
     box-shadow: 5px 5px 5px;
     cursor: pointer;
     display: flex;
@@ -307,8 +287,7 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     font-weight: bold;
     font-size: 1rem;
     transition: background 0.3s;
-    flex: 1;
-    min-width: 120px;
+    flex: 1 1 140px;
     justify-content: center;
 }
 
@@ -316,12 +295,10 @@ DASHBOARD ROW (ACTIVIDAD + VEHÍCULOS ACTIVOS)
     background-color: rgb(212, 33, 212);
 }
 
-/* ============================================================
-ESTADOS (TICKETS POR ESTADO)
-   ============================================================ */
+/* ============ ESTADOS ============ */
 .estados-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 15px;
     margin-top: 10px;
 }
@@ -332,6 +309,7 @@ ESTADOS (TICKETS POR ESTADO)
     border-radius: 8px;
     text-align: center;
     border: 1px solid #e0e0e0;
+    min-width: 0;
 }
 
 .estado-box span {
@@ -356,26 +334,22 @@ ESTADOS (TICKETS POR ESTADO)
     margin-top: 5px;
 }
 
-/* ============================================================
-MODALES
-   ============================================================ */
+/* ============ MODALES ============ */
 .modal {
     display: none;
     position: fixed;
     z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: rgba(0,0,0,0.5);
+    padding: 20px;
 }
 
 .modal-content {
     background-color: white;
-    margin: 10% auto;
+    margin: 8vh auto;
     padding: 30px;
     width: 400px;
-    max-width: 90%;
+    max-width: 100%;
     border-radius: 10px;
     position: relative;
 }
@@ -432,7 +406,6 @@ MODALES
     background-color: white;
 }
 
-.modal-content button[type="submit"],
 .modal-content button {
     width: 100%;
     padding: 10px;
@@ -450,11 +423,9 @@ MODALES
     background-color: #009999;
 }
 
-/* Resultado de búsqueda en "Registrar Salida" */
 #resultadoSalida {
     background-color: #f8f9fa;
     border-radius: 8px;
-    border: 1px solid black;
     padding: 16px;
 }
 
@@ -465,6 +436,7 @@ MODALES
     margin-bottom: 10px;
     font-size: 0.95rem;
     color: #555;
+    gap: 10px;
 }
 
 #resultadoSalida p:last-of-type {
@@ -480,44 +452,49 @@ MODALES
     color: #00838f;
 }
 
-#resultadoSalida button {
-    width: 100%;
+.botones-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin-top: 15px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: background-color 0.2s ease;
 }
 
-/* ============================================================
-    BADGES DE ESTADO (Historial)
-   ============================================================ */
-.badge-estado {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 12px;
+#resultadoSalida .botones-modal button {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#resultadoSalida .btn-confirmar {
+    background-color: #2e7d32;
+    color: white;
+    border: 1px solid #2e7d32;
+}
+
+#resultadoSalida .btn-confirmar:hover {
+    background-color: #276a2b;
+}
+
+#resultadoSalida .btn-cancelar-entrada {
+    background-color: white;
+    color: #b30000;
+    border: 1px solid #b30000;
+}
+
+#resultadoSalida .btn-cancelar-entrada:hover {
+    background-color: #fde8e8;
+}
+
+.aviso-cancelacion {
+    margin-top: 10px;
     font-size: 0.8rem;
-    font-weight: 600;
+    color: #777;
+    text-align: center;
 }
 
-.badge-activo {
-    background-color: #e3f3e6;
-    color: #2e7d32;
-}
-
-.badge-pagado {
-    background-color: #dcf5f5;
-    color: #007a7d;
-}
-
-.badge-finalizado {
-    background-color: #e9ecef;
-    color: #55595c;
-}
-
-/* ============================================================
-    FILTRO DE FECHA (Historial)
-   ============================================================ */
+/* ============ FILTRO DE FECHA ============ */
 .filtro-fecha {
     display: flex;
     gap: 15px;
@@ -535,168 +512,181 @@ MODALES
 
 .filtro-fecha input[type="date"] {
     padding: 10px;
-    border: 1px solid #190b0b;
+    border: 1px solid #ddd;
     border-radius: 5px;
     font-family: inherit;
+    max-width: 100%;
 }
 
 .filtro-fecha button {
     padding: 10px 20px;
-    flex: none;
+    flex: 0 0 auto;
 }
 
-/* ============================================================
-RESPONSIVIDAD (MEDIA QUERIES)
-   ============================================================ */
+/* ============ BADGES ============ */
+.badge-estado {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
 
-/* Tablets (hasta 1024px) */
+.badge-activo {
+    background-color: #e3f3e6;
+    color: #2e7d32;
+}
+
+.badge-pagado {
+    background-color: #dcf5f5;
+    color: #007a7d;
+}
+
+.badge-finalizado {
+    background-color: #e9ecef;
+    color: #55595c;
+}
+
+.badge-cancelado {
+    background-color: #fde8e8;
+    color: #b30000;
+}
+
+/* ============ TARIFAS / CONFIGURACIÓN ============ */
+.tarifas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.tarifa-card {
+    min-width: 0;
+}
+
+.tarifa-card form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #008b93;
+}
+
+.tarifa-card form label:first-of-type {
+    margin-top: 0;
+}
+
+.tarifa-card form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tarifa-card form input:focus {
+    outline: none;
+    border-color: #00b4b4;
+    background-color: white;
+}
+
+.tarifa-ejemplo {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background-color: #f0f2f5;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.tarifa-card button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.mensaje-tarifas {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.mensaje-exito {
+    background-color: #e3f3e6;
+    color: #2e7d32;
+}
+
+.mensaje-error {
+    background-color: #fde8e8;
+    color: #b30000;
+}
+
+/* ============ ALERTA DE TIEMPO ============ */
+.tr-exceeded-hour {
+    background-color: #ac6060 !important;
+    transition: background-color 0.3s ease;
+}
+
+.tr-exceeded-hour td {
+    color: #faf5f5;
+    font-weight: 500;
+}
+
+/* ============ RESPONSIVIDAD ============ */
 @media (max-width: 1024px) {
     :root {
         --sidebar-width: 220px;
     }
-
-    .cards-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .dashboard-row {
-        grid-template-columns: 1fr;
-    }
-
-    .estados-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
-/* Móviles (hasta 768px) */
 @media (max-width: 768px) {
     .menu-toggle {
         display: block;
     }
-
     .sidebar {
-        transform: translateX(-100%);
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        height: 100dvh;
         width: 280px;
+        max-width: 85%;
+        transform: translateX(-100%);
     }
-
     .sidebar.open {
         transform: translateX(0);
     }
-
-    .sidebar-overlay.active {
-        display: block;
-    }
-
     .main-content {
-        margin-left: 0 !important;
-        width: 100% !important;
         padding: 15px;
+        padding-top: 64px;
     }
-
-    .cards-container {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .card-value {
-        font-size: 1.4rem;
-    }
-
-    .dashboard-row {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .panel {
-        padding: 15px;
-    }
-
-    .estados-container {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .botones-accion {
-        flex-direction: column;
-    }
-
-    .btn-ingreso,
-    .btn-salida {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .tabla-activos {
-        font-size: 0.8rem;
-    }
-
-    .tabla-activos th,
-    .tabla-activos td {
-        padding: 6px 4px;
-    }
-
-    .modal-content {
-        width: 95%;
-        margin: 20% auto;
-        padding: 20px;
-    }
-
     .top-bar h2 {
-        font-size: 1.2rem;
-        padding-top: 50px; /* Espacio para el botón hamburguesa */
+        font-size: 1.3rem;
     }
 }
 
-/* Móviles pequeños (hasta 480px) */
 @media (max-width: 480px) {
-    .sidebar {
-        width: 100%;
+    .main-content {
+        padding: 12px;
+        padding-top: 60px;
     }
-
-    .card {
-        padding: 15px;
-    }
-
     .card-value {
-        font-size: 1.2rem;
+        font-size: 1.4rem;
     }
-
-    .estados-container {
-        grid-template-columns: 1fr;
-    }
-
-    .tabla-activos {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
     .actividad-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 2px;
     }
-
-    .actividad-item span {
-        font-size: 0.8rem;
+    .modal-content {
+        padding: 20px;
     }
 }
-
-/* ============================================================
-    ALERTA DE TIEMPO (Filas rojas cuando pasan de 1 hora)
-   ============================================================ */
-.tr-exceeded-hour {
-    background-color: #e6b3b3 !important; /* Rojo pastel suave */
-    transition: background-color 0.3s ease; /* Transición suave al cambiar de color */
-}
-
-.tr-exceeded-hour td {
-    color: #b30000; /* Texto un poco más oscuro para que se lea bien sobre el rojo */
-    font-weight: 500;
-}
-
-
-
 
 
 
