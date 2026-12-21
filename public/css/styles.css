@@ -686,6 +686,15 @@ body {
     .modal-content {
         padding: 20px;
     }
+
+    /* ============ TICKET ASIGNADO ============ */
+.ticket-grande {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #622b73;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
 }
 
 

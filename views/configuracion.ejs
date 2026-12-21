@@ -46,17 +46,26 @@
                 </button>
             </form>
         </div>
+
+        <div class="panel tarifa-card" style="max-width: 400px; margin-top: 20px;">
+            <div class="panel-header">
+                <span><i class="fas fa-ticket-alt"></i> Numeración de tickets</span>
+            </div>
+            <form id="form-ticket-maximo">
+                <label for="ticket-maximo">Número máximo de ticket</label>
+                <input type="number" id="ticket-maximo" step="1" min="1" required>
+                <p class="tarifa-ejemplo">Al llegar a este número, la numeración vuelve a 1. Ejemplo: 10000.</p>
+                <button type="submit" class="btn-ingreso">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </form>
+        </div>
     </main>
 
     <script src="/js/layout.js"></script>
     <script src="/js/configuracion.js"></script>
 </body>
 </html>
-
-
-
-
-
 
 
 

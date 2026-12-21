@@ -14,11 +14,11 @@ const {
 
 router.post('/', async (req, res) => {
     try {
-        const { ticket_number, plate } = req.body;
-        if (!ticket_number || !plate) {
-            return res.status(400).json({ error: 'Faltan datos: ticket_number y plate son obligatorios' });
+        const { plate } = req.body;
+        if (!plate) {
+            return res.status(400).json({ error: 'Falta la placa (plate)' });
         }
-        const newSession = await createSession(ticket_number, plate);
+        const newSession = await createSession(plate);
         res.status(201).json(newSession);
     } catch (err) {
         console.error('Error al crear sesión:', err.message);
@@ -123,9 +123,6 @@ router.put('/:id/pay', async (req, res) => {
 });
 
 module.exports = router;
-
-
-
 
 
 

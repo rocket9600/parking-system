@@ -15,6 +15,7 @@ async function cargarConfiguracion() {
         const response = await fetch(SETTINGS_URL);
         if (!response.ok) throw new Error('Error al obtener la configuración');
         const settings = await response.json();
+
         const capacidadInput = document.getElementById('capacidad-total');
         if (capacidadInput && settings.capacidad_total !== undefined) {
             capacidadInput.value = settings.capacidad_total;
@@ -22,6 +23,10 @@ async function cargarConfiguracion() {
         const limiteInput = document.getElementById('minutos-limite-cancelacion');
         if (limiteInput && settings.minutos_limite_cancelacion !== undefined) {
             limiteInput.value = settings.minutos_limite_cancelacion;
+        }
+        const ticketMaxInput = document.getElementById('ticket-maximo');
+        if (ticketMaxInput && settings.ticket_maximo !== undefined) {
+            ticketMaxInput.value = settings.ticket_maximo;
         }
     } catch (error) {
         console.error('❌ Error cargando configuración:', error.message);
@@ -64,8 +69,17 @@ document.getElementById('form-cancelacion').addEventListener('submit', function(
     guardarSetting('minutos_limite_cancelacion', valor);
 });
 
-document.addEventListener('DOMContentLoaded', cargarConfiguracion);
+document.getElementById('form-ticket-maximo').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const valor = parseInt(document.getElementById('ticket-maximo').value);
+    if (isNaN(valor) || valor <= 0) {
+        mostrarMensaje('El número máximo debe ser un entero mayor a 0.', 'error');
+        return;
+    }
+    guardarSetting('ticket_maximo', valor);
+});
 
+document.addEventListener('DOMContentLoaded', cargarConfiguracion);
 
 
 

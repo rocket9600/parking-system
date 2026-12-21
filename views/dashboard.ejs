@@ -124,6 +124,7 @@
         </div>
     </main>
 
+    <!-- MODAL: Registrar Ingreso (solo pide placa) -->
     <div id="modalIngreso" class="modal">
         <div class="modal-content">
             <span class="close" onclick="cerrarModal('modalIngreso')">&times;</span>
@@ -131,13 +132,24 @@
             <form id="formIngreso">
                 <label for="placaIngreso">Número de Placa:</label>
                 <input type="text" id="placaIngreso" required>
-                <label for="ticketIngreso">Número de Ticket:</label>
-                <input type="text" id="ticketIngreso" required>
                 <button type="submit">Registrar Entrada</button>
             </form>
         </div>
     </div>
 
+    <!-- MODAL: Ticket asignado -->
+    <div id="modalTicket" class="modal">
+        <div class="modal-content" style="text-align:center;">
+            <span class="close" onclick="cerrarModal('modalTicket')">&times;</span>
+            <h3>Vehículo registrado</h3>
+            <p style="color:#555; margin-bottom:6px;">Número de ticket</p>
+            <div id="ticketAsignadoNumero" class="ticket-grande">0</div>
+            <p id="ticketAsignadoPlaca" style="color:#555; margin-top:10px;"></p>
+            <button type="button" onclick="cerrarModal('modalTicket')">Listo</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Registrar Salida -->
     <div id="modalSalida" class="modal">
         <div class="modal-content">
             <span class="close" onclick="cerrarModal('modalSalida')">&times;</span>
@@ -170,8 +182,6 @@
     <script src="/js/main.js"></script>
 </body>
 </html>
-
-
 
 
 

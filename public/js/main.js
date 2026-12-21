@@ -18,6 +18,8 @@ const TARIFAS_RESPALDO = {
 const SETTINGS_RESPALDO = { capacidad_total: 50, minutos_limite_cancelacion: 10 };
 
 function abrirFormularioIngreso() {
+    const form = document.getElementById('formIngreso');
+    form.reset();
     document.getElementById('modalIngreso').style.display = 'block';
 }
 
@@ -205,17 +207,20 @@ function actualizarEstados(sesiones) {
 document.getElementById('formIngreso').addEventListener('submit', async function(e) {
     e.preventDefault();
     const placa = document.getElementById('placaIngreso').value.trim();
-    const ticket = document.getElementById('ticketIngreso').value.trim();
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ticket_number: ticket, plate: placa })
+            body: JSON.stringify({ plate: placa })
         });
-        if (!response.ok) throw new Error('Error al registrar ingreso');
-        alert('✅ Vehículo registrado correctamente');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al registrar ingreso');
         cerrarModal('modalIngreso');
         document.getElementById('formIngreso').reset();
+        // Mostrar el número de ticket asignado en grande
+        document.getElementById('ticketAsignadoNumero').textContent = data.ticket_number;
+        document.getElementById('ticketAsignadoPlaca').textContent = `Placa: ${data.plate}`;
+        document.getElementById('modalTicket').style.display = 'block';
         await cargarSesionesActivas();
     } catch (error) {
         alert('❌ ' + error.message);
@@ -315,9 +320,6 @@ document.addEventListener('DOMContentLoaded', async function() {
         cargarSesionesActivas();
     }, 15000);
 });
-
-
-
 
 
 

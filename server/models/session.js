@@ -24,9 +24,31 @@ const getLimiteCancelacion = () => {
     return Number.isFinite(limite) && limite > 0 ? limite : 10;
 };
 
-const createSession = (ticket_number, plate) => {
-    const sql = `INSERT INTO sessions (ticket_number, plate) VALUES (?, ?)`;
-    const result = db.prepare(sql).run(ticket_number, plate);
+// Crear una nueva sesión (entrada). El número de ticket lo asigna el servidor automáticamente.
+const createSession = (plate) => {
+    const siguienteRow = db.prepare("SELECT valor FROM settings WHERE clave = 'ticket_siguiente'").get();
+    const maximoRow = db.prepare("SELECT valor FROM settings WHERE clave = 'ticket_maximo'").get();
+
+    const maximo = maximoRow && parseInt(maximoRow.valor) > 0 ? parseInt(maximoRow.valor) : 10000;
+    let candidato = siguienteRow ? parseInt(siguienteRow.valor) : 1;
+    if (!Number.isInteger(candidato) || candidato < 1 || candidato > maximo) candidato = 1;
+
+    // Números ya ocupados por vehículos activos (para no repetir al dar la vuelta en el máximo)
+    const activos = db.prepare("SELECT ticket_number FROM sessions WHERE status = 'active'").all();
+    const ocupados = new Set(activos.map(s => String(s.ticket_number)));
+
+    let intentos = 0;
+    while (ocupados.has(String(candidato)) && intentos < maximo) {
+        candidato = candidato >= maximo ? 1 : candidato + 1;
+        intentos++;
+    }
+
+    const ticket_number = String(candidato);
+    const result = db.prepare('INSERT INTO sessions (ticket_number, plate) VALUES (?, ?)').run(ticket_number, plate);
+
+    const siguiente = candidato >= maximo ? 1 : candidato + 1;
+    db.prepare("UPDATE settings SET valor = ? WHERE clave = 'ticket_siguiente'").run(String(siguiente));
+
     return { id: result.lastInsertRowid, ticket_number, plate };
 };
 
@@ -49,13 +71,13 @@ const getResumenHoy = () => {
         SELECT COALESCE(SUM(monto_cobrado), 0) AS total
         FROM sessions
         WHERE monto_cobrado IS NOT NULL
-        AND date(exit_time, '-6 hours') = date('now', '-6 hours')
+          AND date(exit_time, '-6 hours') = date('now', '-6 hours')
     `).get();
     const clientesRow = db.prepare(`
         SELECT COUNT(*) AS total
         FROM sessions
         WHERE date(entry_time, '-6 hours') = date('now', '-6 hours')
-        AND status != 'cancelled'
+          AND status != 'cancelled'
     `).get();
     return { ingresos: ingresosRow.total, clientes: clientesRow.total };
 };
@@ -113,10 +135,6 @@ module.exports = {
     cancelSession,
     paySession
 };
-
-
-
-
 
 
 

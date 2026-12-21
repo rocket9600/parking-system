@@ -1,6 +1,6 @@
 const { getSettings, actualizarSetting } = require('../models/settings.js');
 
-const AJUSTES_ENTEROS_POSITIVOS = ['capacidad_total', 'minutos_limite_cancelacion'];
+const AJUSTES_ENTEROS_POSITIVOS = ['capacidad_total', 'minutos_limite_cancelacion', 'ticket_maximo'];
 
 const listarSettings = (req, res) => {
     try {
@@ -37,11 +37,6 @@ const actualizar = (req, res) => {
 };
 
 module.exports = { listarSettings, actualizar };
-
-
-
-
-
 
 
 

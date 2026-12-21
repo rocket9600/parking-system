@@ -25,10 +25,8 @@ INSERT OR IGNORE INTO tarifas (tipo_vehiculo, monto, minutos_por_unidad) VALUES 
 INSERT OR IGNORE INTO tarifas (tipo_vehiculo, monto, minutos_por_unidad) VALUES ('moto', 5.00, 60);
 INSERT OR IGNORE INTO settings (clave, valor) VALUES ('capacidad_total', '50');
 INSERT OR IGNORE INTO settings (clave, valor) VALUES ('minutos_limite_cancelacion', '10');
-
-
-
-
+INSERT OR IGNORE INTO settings (clave, valor) VALUES ('ticket_siguiente', '1');
+INSERT OR IGNORE INTO settings (clave, valor) VALUES ('ticket_maximo', '10000');
 
 
 
